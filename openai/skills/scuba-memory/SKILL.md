@@ -1,6 +1,6 @@
 ---
 name: scuba-memory
-description: Use Scuba as long-term memory for agent sessions, which otherwise start with no context. Before non-trivial work of any kind, quietly recall relevant decisions, rejected options, and lessons from Scuba. Afterward, offer to remember durable conclusions, privately by default or in a team collection when they belong to the team. Also use when asked to recall from or save to Scuba.
+description: Use Scuba as long-term memory for agent sessions, which otherwise start with no context. Before non-trivial work of any kind, quietly recall relevant decisions, rejected options, and lessons from Scuba. Afterward, offer to remember durable conclusions in the team's collection (or privately when there is none). Also use when asked to recall from or save to Scuba.
 license: MIT
 ---
 
@@ -45,12 +45,13 @@ itself, offer once to save it: a decision with alternatives, a rejected approach
 why, a surprising finding, a lesson, a changed intent. Don't offer for routine work.
 If the person already asked you to save it, that is the approval.
 
-- **Private by default.** A new note starts private to the person. That is the right
-  home for their own working state, open questions, and drafts.
-- **Team when it's the team's.** Add a note to a shared collection only when it is a
-  team decision or lesson, and only after the person approves that audience. Use the
-  collection the person or the project's instructions (`AGENTS.md`, `CLAUDE.md`,
-  project instructions) name; otherwise ask.
+- **Team collection by default.** If the person or the project's instructions
+  (`AGENTS.md`, `CLAUDE.md`, project instructions) name a team collection, that is
+  where memory goes: the offer names it, and a yes covers adding the note there.
+  Report who can now see it.
+- **Private when it's personal.** Personal working state, open questions, and drafts
+  stay private, and so does everything when no team collection is named and the
+  person doesn't pick one.
 - Prefer updating an existing note on the same subject over adding a near-duplicate.
 - Save conclusions, not transcripts, secrets, raw logs, or datasets.
 

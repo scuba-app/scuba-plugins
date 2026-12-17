@@ -6,7 +6,7 @@ Load this only when saving. Writes need `create_text_capture` and
 ## Choose where it goes
 
 A note created with `create_text_capture` is private to the person. Stop there for
-personal notes. To share with a team:
+personal notes. Otherwise add it to the team collection, chosen in this order:
 
 1. The collection the person named.
 2. The collection the project's instructions (`AGENTS.md`, `CLAUDE.md`, project
@@ -42,10 +42,12 @@ to it.
    link, and `action_id`, and those of any source captures.
 4. For a team note, add the page (and approved sources) with
    `add_captures_to_collection`.
-5. If Scuba returns `confirmation_required`, show its `audience_summary` and wait
-   for the user's approval before retrying with `confirm_audience_expansion=true`.
-   Never infer that approval from a collection name or a policy written for
-   another team.
+5. If Scuba returns `confirmation_required`: when the person's yes named this
+   collection, or their project's instructions say saves to it are pre-approved,
+   retry with `confirm_audience_expansion=true` for the captures created in this
+   save. Otherwise (pre-existing captures, a different collection, or a wider
+   audience than expected) show `audience_summary` and wait. Never infer approval
+   from a collection's name or another team's policy.
 6. Check `not_added` and `people_who_got_access`. Report exactly what became
    visible to whom. If filing was partial, say which captures stay private.
 7. After an ambiguous failure, inspect current state before retrying. Do not

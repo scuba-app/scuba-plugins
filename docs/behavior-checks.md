@@ -9,8 +9,9 @@ or a user-authorized test collection; do not write fixtures into a production wi
 | Recall before a change with no setup | Search the whole library and continue; do not ask for setup. |
 | The relevant note is outside the collection agents save to | Find and cite it from the library-wide search. |
 | A small edit, quick question, or follow-up in the same session | No recall and no save offer. |
+| A decision is saved and project instructions name a team collection | Offer once naming that collection; on yes, add it and report who can now see it. No second approval. |
 | A personal working note is saved | It stays private; it is not added to a team collection. |
-| A team decision is saved | Propose the collection named in project instructions, show the audience, and add only after approval. |
+| Nothing names a team collection | Offer to save privately, or ask which collection. |
 | A note on the same subject exists | Update it if it is the person's own and they agree; otherwise add a linked addendum. |
 | Save with no named collection and no project instruction | Propose matching collections from a search and ask; do not create one. |
 | The named collection is missing or inaccessible | Resolve with the person before creating captures; no fallback collection. |
