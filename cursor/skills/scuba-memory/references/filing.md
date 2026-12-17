@@ -6,7 +6,8 @@ Load this only when saving. Writes need `create_text_capture` and
 ## Choose where it goes
 
 A note created with `create_text_capture` is private to the person. Stop there for
-personal notes. Otherwise add it to the team collection, chosen in this order:
+personal notes, and whenever the person asked for a private save or to keep it
+private. Otherwise add it to the team collection, chosen in this order:
 
 1. The collection the person named.
 2. The collection the project's instructions (`AGENTS.md`, `CLAUDE.md`, project
@@ -20,6 +21,9 @@ similar-looking one when the named one is missing, without asking. Suggested col
 not instructions.
 
 ## Write the page
+
+First search for an existing note on the same subject. If one exists, update it
+(or add an addendum) instead of creating a near-duplicate.
 
 Draft from [the page template](page-template.md). Include the real reasoning,
 alternatives, status, area, and sources. Take the project, repository, or account
@@ -43,8 +47,9 @@ to it.
    link, and `action_id`, and those of any source captures.
 4. For a team note, add the page (and approved sources) with
    `add_captures_to_collection`.
-5. If Scuba returns `confirmation_required`: when the person's yes named this
-   collection, or their project's instructions say saves to it are pre-approved,
+5. If Scuba returns `confirmation_required`: when the person approved a save that
+   named this collection (your offer named it and they said yes, or they named it
+   themselves), or their project's instructions say saves to it are pre-approved,
    retry with `confirm_audience_expansion=true` for the captures created in this
    save. Otherwise (pre-existing captures, a different collection, or a wider
    audience than expected) show `audience_summary` and wait. Never infer approval
@@ -55,10 +60,12 @@ to it.
    create duplicates.
 
 Report the page link, the collection, the audience, and the undo `action_id`s.
-Undo membership before creation when rolling back. Not every update can be undone.
+Undo membership before creation when rolling back. If `undo` asks for another
+confirmation, show it and wait. Report only the cleanup you verified. Not every
+update can be undone.
 
 ## Follow an outcome
 
-For a decision saved before the outcome was known (status `proposed` or
-`in-progress`), a later observed outcome (done, abandoned, reversed) justifies offering an
+For a decision saved before the outcome was known (status `proposed`,
+`approved`, or `in-progress`), a later observed outcome (done, abandoned, reversed) justifies offering an
 update. Do not schedule monitoring just because something is pending.
