@@ -20,7 +20,9 @@ Name the changed behaviors, components, dependencies, and failure modes. Recall
 with those names, library-wide, as `scuba-memory` describes. Reuse captures already
 read this session. Read the useful ones in full; abstracts are not enough. Keep
 each lesson's link, status, scope, and conditions, and check it applies to this
-repository and the current code. Keep retrieval proportional to the change.
+repository and the current code. A personal or unrelated capture is not an
+established team practice; say whose note it is instead of presenting it as a
+team rule. Keep retrieval proportional to the change.
 
 ## Apply it
 

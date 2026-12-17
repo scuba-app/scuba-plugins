@@ -46,7 +46,8 @@ sensible home for each kind of note, not one bucket for everything.
 
 ## Save the configuration
 
-Write `.scuba/config.json` following [the example](assets/scuba-config.example.json)
+Write `<project root>/.scuba/config.json` (the same root you read from, not the
+current folder) following [the example](assets/scuba-config.example.json)
 and [the schema](assets/scuba-config.schema.json). The `scuba-memory` skill's
 configuration reference explains each field. The file selects destinations; it does not authorize publishing.
 

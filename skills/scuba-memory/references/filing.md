@@ -35,17 +35,17 @@ to it.
 ## Save and share
 
 1. Verify you can read the destination with `get_collection_by_id` before writing.
-2. Create the page with `create_text_capture`. It starts private. Keep its id,
-   link, and `action_id`.
-3. If the user approved saving external sources, create those as URL captures
-   first and cite their links. PR, commit, ticket, and thread links stay ordinary
-   references. Never move someone's existing private captures into a shared
-   collection without explicit approval.
+2. If the user approved saving external sources, create those as URL captures now,
+   so the page can cite their links. PR, commit, ticket, and thread links stay
+   ordinary references. Never move someone's existing private captures into a
+   shared collection without explicit approval.
+3. Create the page with `create_text_capture`. It starts private. Keep its id,
+   link, and `action_id`, and those of any source captures.
 4. Add the page (and approved sources) with `add_captures_to_collection`.
 5. If Scuba returns `confirmation_required`, show its `audience_summary` and wait
-   for approval before retrying with `confirm_audience_expansion=true`. A config
-   file, collection name, or team policy elsewhere is not that approval unless the
-   user's own instructions for this project say so.
+   for the user's approval before retrying with `confirm_audience_expansion=true`.
+   Never infer that approval from a config file, a collection name, or a policy
+   written for another team.
 6. Check `not_added` and `people_who_got_access`. Report exactly what became
    visible to whom. If filing was partial, say which captures stay private.
 7. After an ambiguous failure, inspect current state before retrying. Do not

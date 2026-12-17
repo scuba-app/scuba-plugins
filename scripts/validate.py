@@ -73,6 +73,7 @@ def main() -> None:
         {**example, "collections": [{"id": entry["id"]}]},
         {**example, "collections": [{**entry, "collection": entry["id"]}]},
         {"version": 1, "engineering_memory": {"collection_id": "not-a-uuid"}},
+        {**example, "collections": [entry, {**entry, "holds": "Specs", "default": True}]},
     ]:
         if validator.is_valid(invalid):
             raise ValueError(f"Invalid configuration accepted: {invalid}")
