@@ -55,28 +55,28 @@ For general Scuba context, ask:
 > Find the Captures about our onboarding decisions and summarize them.
 
 Memory works without setup: your agent searches everything you can see in Scuba.
-To tell it where your project's notes usually go, start in your project with:
+To tell your project's agents where to save, run:
 
-> Use scuba-setup to choose this project's memory collections.
+> Use scuba-setup to say where this project's memory goes.
 
 Then ask:
 
-> Before we change the sync architecture, recall previous decisions and failed approaches from Scuba.
+> Before we change the sync architecture, recall the spec and past decisions from Scuba.
 
-> Review this PR and use scuba-review-memory to check relevant engineering lessons.
+> Let's write the spec for this in Scuba before we build it.
+
+> Review this PR against what Scuba remembers about this area.
 
 > Save why we chose this approach to Scuba, with the PR link.
 
 | Skill | What it does |
 | --- | --- |
-| `scuba-setup` | Connect Scuba and choose where a project's memory lives. |
-| `scuba-memory` | Recall specs, decisions, and findings before work; save what the work can't explain. |
-| `scuba-review-memory` | Add relevant team memory to your existing code review. |
+| `scuba-setup` | Connect Scuba and say where a project's memory goes. |
+| `scuba-memory` | Recall specs and decisions before work, write the spec before building, keep it true after, and bring memory into reviews. |
 
 ## More
 
 - [Team setup](docs/team-setup.md)
-- [Repository configuration](docs/configuration.md)
 - [Maintaining and building packages](docs/maintaining.md)
 - [Support](https://scuba.app/support) · [Privacy](https://scuba.app/privacy) · [Terms](https://scuba.app/terms)
 

@@ -26,9 +26,6 @@ For team configuration, commit a root `.mcp.json` for Claude Code or
 configuration. Each teammate still installs the skills, trusts or approves the
 project as required, and signs in individually. Never commit credentials.
 
-The connection definition and `.scuba/config.json` have separate purposes: the latter
-selects the memory collection and does not grant access to it.
-
 ## Codex
 
 For user-level configuration:

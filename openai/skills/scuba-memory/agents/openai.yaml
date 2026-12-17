@@ -1,6 +1,6 @@
 interface:
   display_name: "Scuba Memory"
-  short_description: "Recall and preserve your team's decisions, specs, and findings"
+  short_description: "Give every fresh agent session your team's specs, decisions, and lessons"
   default_prompt: "Use $scuba-memory to recall relevant specs, decisions, and rejected approaches from Scuba before this work."
 
 dependencies:

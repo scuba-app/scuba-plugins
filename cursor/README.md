@@ -18,8 +18,7 @@ Contact support@scuba.app. See [privacy policy](https://scuba.app/privacy) and [
 
 ## Memory skills
 
-This package includes `scuba-setup`, `scuba-memory`, and
-`scuba-review-memory` with their supporting files. Ask your agent to use
+This package includes `scuba-setup` and `scuba-memory` with their supporting files. Ask your agent to use
 `scuba-setup` to choose a project's memory collections.
 See the [installation and team guide](https://github.com/scuba-app/scuba-plugins).
 
