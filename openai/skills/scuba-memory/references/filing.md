@@ -3,13 +3,14 @@
 Load this only when saving. Writes need `create_text_capture` and
 `add_captures_to_collection`; edits need `update_text_capture_contents`.
 
-## Choose the collection
+## Choose where it goes
 
-Organize by what the note is about, the way the team would browse for it:
+A note created with `create_text_capture` is private to the person. Stop there for
+personal notes. To share with a team:
 
 1. The collection the person named.
 2. The collection the project's instructions (`AGENTS.md`, `CLAUDE.md`, project
-   instructions) say memory goes to.
+   instructions) say team memory goes to.
 3. Otherwise, search collections (`types: ["collection"]`) for the subject and
    propose the best one or two the person can edit. Ask before using one.
 
@@ -31,14 +32,16 @@ to it.
 
 ## Save and share
 
-1. Verify you can read the destination with `get_collection_by_id` before writing.
+1. For a team note, verify you can read the destination with `get_collection_by_id`
+   before writing.
 2. If the user approved saving external sources, create those as URL captures now,
    so the page can cite their links. PR, ticket, doc, and thread links stay
    ordinary references. Never move someone's existing private captures into a
    shared collection without explicit approval.
 3. Create the page with `create_text_capture`. It starts private. Keep its id,
    link, and `action_id`, and those of any source captures.
-4. Add the page (and approved sources) with `add_captures_to_collection`.
+4. For a team note, add the page (and approved sources) with
+   `add_captures_to_collection`.
 5. If Scuba returns `confirmation_required`, show its `audience_summary` and wait
    for the user's approval before retrying with `confirm_audience_expansion=true`.
    Never infer that approval from a collection name or a policy written for
@@ -53,6 +56,6 @@ Undo membership before creation when rolling back. Not every update can be undon
 
 ## Follow an outcome
 
-For a brief or decision saved before the outcome was known (status `proposed` or
+For a decision saved before the outcome was known (status `proposed` or
 `in-progress`), a later observed outcome (done, abandoned, reversed) justifies offering an
 update. Do not schedule monitoring just because something is pending.

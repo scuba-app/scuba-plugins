@@ -1,7 +1,6 @@
 # Page template
 
-A page must make sense to a reader with no other context (the goldfish check).
-Keep the how in the work itself and link to it. Use only the sections that carry
+A page must make sense to a reader with no other context. Keep the how in the work itself and link to it. Use only the sections that carry
 information, and write so the page is found by searching the subject's everyday
 names.
 
@@ -34,6 +33,6 @@ What actually happened, with evidence and its limits. Update it when things chan
 - <discussion, ticket, PR, or capture link>
 ```
 
-Kinds: `Brief`, `Decision`, `Finding`, `Incident`, `Runbook`. Statuses: `proposed`,
+Kinds: `Decision`, `Brief`, `Finding`, `Incident`, `Runbook`. Statuses: `proposed`,
 `approved`, `in-progress`, `done`, `abandoned`, `superseded`. Verify an outcome before
 choosing its status. Attribute only to people you know wrote or decided it.

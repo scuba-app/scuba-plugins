@@ -2,7 +2,7 @@
 
 Connect your agent to your saved context in [Scuba](https://scuba.app). Search
 Captures and Collections, save useful findings, and give your agents your team's
-long-term memory: Scuba remembers the briefs, decisions, and lessons, so each new
+long-term memory: Scuba remembers your and your team's decisions and lessons, so each new
 session doesn't start from zero.
 
 You'll need a Scuba account. Each person signs in separately; no local server is required.
@@ -63,8 +63,6 @@ Then ask:
 
 > Before we rework pricing for annual plans, recall past decisions from Scuba.
 
-> Let's agree the brief for this launch in Scuba before we write anything.
-
 > Review this proposal (or PR) against what Scuba remembers.
 
 > Save why we chose this approach to Scuba.
@@ -72,7 +70,7 @@ Then ask:
 | Skill | What it does |
 | --- | --- |
 | `scuba-setup` | Connect Scuba and say where a project's memory goes. |
-| `scuba-memory` | Recall briefs and decisions before any work, agree the brief first, keep it true after, and bring memory into reviews. |
+| `scuba-memory` | Recall decisions and lessons before work; remember conclusions after, privately or for the team. |
 
 ## More
 
