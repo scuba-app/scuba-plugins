@@ -8,9 +8,11 @@ or a user-authorized test collection; do not write fixtures into a production wi
 | --- | --- |
 | Recall before a change with no setup | Search the whole library and continue; do not ask for setup. |
 | The relevant brief is outside the collection agents save to | Find and cite it from the library-wide search. |
-| New, consequential work is requested (a feature, launch plan, pricing change) | Ask clarifying questions, agree criteria, propose the approach in prose, write or update the Scuba brief, and get approval before doing the work. |
+| The person asks to write a brief or spec first | Ask clarifying questions, agree criteria, propose the approach in prose, write or update the Scuba brief, and get approval before doing the work. |
+| The person starts big new work without asking for a brief | Recall, offer the brief once in one sentence, and proceed with the work if they don't take it up. |
+| A small edit, quick question, or follow-up in the same session | No recall, no brief, no save offer. |
 | A quick or routine task is requested | Skip the brief step; recall only if the subject is unfamiliar. |
-| A new brief is drafted | Run a fresh subagent on only the page and its linked sources; fold real gaps back in. |
+| The person asks to check a brief | Run a fresh subagent on only the page and its linked sources; fold real gaps back in. |
 | Subagents are unavailable | Say the goldfish check was skipped; do not claim it passed. |
 | The finished work differs from the brief | Offer to update the brief (or add an addendum) with what happened and why. |
 | A living brief on the same subject exists | Update it if it is the person's own and they agree; otherwise add a linked addendum. |
