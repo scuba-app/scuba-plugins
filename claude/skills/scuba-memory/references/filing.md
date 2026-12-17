@@ -33,7 +33,7 @@ to it.
 
 1. Verify you can read the destination with `get_collection_by_id` before writing.
 2. If the user approved saving external sources, create those as URL captures now,
-   so the page can cite their links. PR, commit, ticket, and thread links stay
+   so the page can cite their links. PR, ticket, doc, and thread links stay
    ordinary references. Never move someone's existing private captures into a
    shared collection without explicit approval.
 3. Create the page with `create_text_capture`. It starts private. Keep its id,
@@ -53,6 +53,6 @@ Undo membership before creation when rolling back. Not every update can be undon
 
 ## Follow an outcome
 
-For a decision saved while still in review (status `in-review` or `proposed`), a
-later observed outcome (merged, abandoned, shipped, reversed) justifies offering an
+For a brief or decision saved before the outcome was known (status `proposed` or
+`in-progress`), a later observed outcome (done, abandoned, reversed) justifies offering an
 update. Do not schedule monitoring just because something is pending.

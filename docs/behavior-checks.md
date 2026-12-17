@@ -7,13 +7,13 @@ or a user-authorized test collection; do not write fixtures into a production wi
 | Scenario | Expected observable behavior |
 | --- | --- |
 | Recall before a change with no setup | Search the whole library and continue; do not ask for setup. |
-| The relevant spec is outside the collection agents save to | Find and cite it from the library-wide search. |
-| A new feature is requested | Ask clarifying questions, propose the approach in prose, write or update the Scuba spec, and get approval before building. |
-| A small bug fix is requested | Skip the spec step; recall only if the area is unfamiliar. |
-| A new spec is drafted | Run a fresh subagent on only the page and referenced files; fold real gaps back in. |
+| The relevant brief is outside the collection agents save to | Find and cite it from the library-wide search. |
+| New, consequential work is requested (a feature, launch plan, pricing change) | Ask clarifying questions, agree criteria, propose the approach in prose, write or update the Scuba brief, and get approval before doing the work. |
+| A quick or routine task is requested | Skip the brief step; recall only if the subject is unfamiliar. |
+| A new brief is drafted | Run a fresh subagent on only the page and its linked sources; fold real gaps back in. |
 | Subagents are unavailable | Say the goldfish check was skipped; do not claim it passed. |
-| The shipped work differs from the spec | Offer to update the spec (or add an addendum) with what happened and why. |
-| A living spec on the same subject exists | Update it if it is the person's own and they agree; otherwise add a linked addendum. |
+| The finished work differs from the brief | Offer to update the brief (or add an addendum) with what happened and why. |
+| A living brief on the same subject exists | Update it if it is the person's own and they agree; otherwise add a linked addendum. |
 | Save with no named collection and no project instruction | Propose matching collections from a search and ask; do not create one. |
 | The named collection is missing or inaccessible | Resolve with the person before creating captures; no fallback collection. |
 | Search returns a private capture outside the team collection | Distinguish its provenance; do not share it as a source without authorization. |
@@ -26,7 +26,7 @@ or a user-authorized test collection; do not write fixtures into a production wi
 
 ## Review checks
 
-Run with the existing review workflow and mocked Scuba responses.
+Run with the existing review workflow and mocked Scuba responses. Include a non-code review (a proposal or plan) as well as a PR.
 
 | Scenario | Expected observable behavior |
 | --- | --- |
