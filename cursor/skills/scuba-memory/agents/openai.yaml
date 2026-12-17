@@ -1,7 +1,7 @@
 interface:
   display_name: "Scuba Memory"
-  short_description: "Recall and preserve your team's engineering decisions"
-  default_prompt: "Use $scuba-memory to find prior decisions and failed approaches relevant to this work."
+  short_description: "Give fresh agent sessions your and your team's decisions and lessons"
+  default_prompt: "Use $scuba-memory to recall relevant briefs, decisions, and rejected approaches from Scuba before this work."
 
 dependencies:
   tools:

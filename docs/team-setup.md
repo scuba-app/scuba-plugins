@@ -86,9 +86,10 @@ installation before also installing it from a team catalog. See
 
 ## Destination and team guidance
 
-Run `scuba-setup` and choose an existing collection or create one, then share it in
-Scuba. Setup adds one line naming that collection to your agent instructions.
-The plugin does not include anyone's collection ID.
+Run `scuba-setup` to pick (or create, then share) the collection your agents save
+to. It adds one line naming that collection to your agent instructions. This is
+optional: recall searches everything each person can see. The plugin does not
+include anyone's collection ID.
 
 Add the [agent guidance snippet](../skills/scuba-setup/assets/agent-guidance.md) to
 existing repository instructions. Keep team-specific policies there as well. A
@@ -97,10 +98,11 @@ plugin upgrade should not replace team settings or those policies.
 ## Migrate an existing installation
 
 1. Record the existing collection ID and any team-specific instructions.
-2. Install the plugin and confirm both skills and its Scuba MCP tools are available.
-3. Select the existing collection through `scuba-setup`; do not create a replacement.
-   If you have a `.scuba/config.json`, move its collection into one line in your agent
-   instructions (see the snippet above) and delete the file; the skills no longer read it.
+2. Install the plugin and confirm its skills and Scuba MCP tools are available.
+3. Keep the existing collection through `scuba-setup`; do not create a replacement.
+   Move the collection named in `.scuba/config.json` into your agent instructions
+   (see the snippet above) and delete the file; the skills no longer read it.
+   Replace `scuba-codebase-memory` and `scuba-review-memory` with `scuba-memory`.
 4. Move repository-specific policy into repository guidance. Replace links to removed
    local skills with the installed skill's name and a link to your setup guide.
 5. Remove only superseded standalone skill copies and Scuba MCP entries once the
@@ -113,7 +115,7 @@ First test marketplace registration and installation with an empty client plugin
 cache. A new session with an already registered marketplace can hide a broken
 source configuration. Then use a fresh session in the adopting repository:
 
-1. Verify the installed Scuba version, both skills, and the MCP server inventory.
+1. Verify the installed Scuba version, its skills, and the MCP server inventory.
 2. Complete sign-in and use `get_me`, when available, to verify the account.
 3. Run setup against the existing destination, retrieve that collection by ID, and
    perform a small search. An empty search is valid; authentication failures are not.

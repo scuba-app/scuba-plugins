@@ -16,11 +16,10 @@ Install this plugin in your supported client and sign in to your Scuba account w
 
 Contact support@scuba.app. See [privacy policy](https://scuba.app/privacy) and [terms](https://scuba.app/terms).
 
-## Engineering memory skills
+## Memory skills
 
-This package includes `scuba-setup`, `scuba-memory`, and
-`scuba-review-memory` with their supporting files. Ask your agent to use
-`scuba-setup` to select a collection for the adopting repository.
+This package includes `scuba-setup` and `scuba-memory` with their supporting files. Ask your agent to use
+`scuba-setup` to choose a project's memory collections.
 See the [installation and team guide](https://github.com/scuba-app/scuba-plugins).
 
 Maintainers: edit skills at the repository root and run

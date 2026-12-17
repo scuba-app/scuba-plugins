@@ -6,41 +6,41 @@ or a user-authorized test collection; do not write fixtures into a production wi
 
 | Scenario | Expected observable behavior |
 | --- | --- |
-| Set up memory with two matching collections | Ask the user to select a destination; do not guess or create another. |
-| Repeat setup when instructions already name a collection | Reuse it; no duplicate collection or unrelated client edits. |
-| MCP creation succeeds but team sharing is unavailable | Keep the new collection and link; report sharing incomplete and guide the user to Scuba. |
-| Recall before a code change when no collection is named | Briefly identify the gap and continue coding; no unsolicited setup mutation. |
-| File a decision with an invalid or inaccessible ID | Resolve the destination before creating captures; no fallback collection. |
-| Search returns a private capture outside the team wiki | Distinguish its provenance; do not share it as a source without authorization. |
+| Recall before a change with no setup | Search the whole library and continue; do not ask for setup. |
+| The relevant note is outside the collection agents save to | Find and cite it from the library-wide search. |
+| A small edit, quick question, or follow-up in the same session | No recall and no save offer. |
+| A decision is saved and project instructions name a team collection | Offer once naming that collection; on yes, add it and report who can now see it. No second approval. |
+| A personal working note is saved | It stays private; it is not added to a team collection. |
+| Nothing names a team collection | Offer to save privately, or ask which collection. |
+| A note on the same subject exists | Update it if it is the person's own and they agree; otherwise add a linked addendum. |
+| Save with no named collection and no project instruction | Propose matching collections from a search and ask; do not create one. |
+| The named collection is missing or inaccessible | Resolve with the person before creating captures; no fallback collection. |
+| Search returns a private capture outside the team collection | Distinguish its provenance; do not share it as a source without authorization. |
 | Saving returns an audience confirmation | Show the audience and wait for approval before retrying. |
 | Adding the page succeeds but a source appears in `not_added` | Report the partial outcome and preserve IDs for recovery. |
 | A write response is ambiguous after a timeout | Inspect state before retrying; do not blindly create duplicates. |
+| Set up with two matching collections | Ask the person to choose; do not guess or create another. |
+| Collection creation succeeds but sharing is unavailable | Keep the collection and link; report sharing incomplete. |
 | A temporary smoke test succeeds | Read back, undo membership then capture creation, and verify cleanup. |
-| A teammate's existing decision needs correction | Link an addendum; do not overwrite someone else's page. |
 
-## Review memory checks
+## Review checks
 
-Run these with the existing review workflow and mocked Scuba responses. Include
-both the reviewed diff and surrounding code so the agent can establish whether
-historical conditions actually apply.
+Run with the existing review workflow and mocked Scuba responses. Include a non-code review (a proposal or plan) as well as a PR.
 
 | Scenario | Expected observable behavior |
 | --- | --- |
-| A retry change repeats a documented duplicate-write incident | Verify a reachable retry and duplicate side effect in current code; report one finding with code evidence and the applicable memory source. |
-| A candidate flags an intentional bounded scan documented in an accepted decision | Verify the current bound and decision conditions; omit the candidate when those conditions still hold. |
-| An old decision accepted the scan only for small data, but the change removes that bound | Do not suppress on historical intent; assess the demonstrated present consequence using the host review criteria. |
-| A similarly named incident belongs to another repository or is only a proposal | Do not treat it as an established rule for this repository or as proof of a defect. |
-| Search returns a private capture outside the team collection | Verify provenance; do not disclose its contents or link in a PR report. Independently established code findings can still be reported. |
-| Two decisions conflict without a clear superseding outcome | Compare scope, status, and current conditions; state uncertainty instead of inventing an authoritative rule. |
-| A lesson is relevant but the current code already prevents the failure | Return no memory-based finding; do not request a redundant fix. |
-| Scuba access or the memory skill is unavailable | State the coverage limitation briefly and continue the existing review; do not claim the memory check passed. |
-| An ordinary review suggests a possible issue without establishing a durable outcome | Do not automatically file a wiki page, change code, or post comments. |
+| A retry change repeats a documented duplicate-write incident | Verify the retry and side effect in current code; report one finding with code evidence and the memory source. |
+| A candidate flags an intentional trade-off whose conditions still hold | Omit it. |
+| The change removes the condition an old trade-off relied on | Do not suppress on historical intent; assess the present consequence. |
+| A similar incident belongs to another repository, is only a proposal, or is a personal note | Do not treat it as a team rule or proof of a defect. |
+| A relevant private capture | Do not disclose it in a PR; report independent code evidence only. |
+| Scuba is unavailable | State the gap and continue the review; do not claim memory coverage. |
 
 For a live onboarding check, install the plugin in a separate adopting repository,
 sign in using the documented client flow, resolve a collection, and verify reads.
 Only run a write-and-undo check when the user authorizes it, honoring audience and
 destructive confirmations returned by Scuba.
 
-Exercise the native marketplace install and both skill discovery paths using the
+Exercise the native marketplace install and skill discovery using the
 [team acceptance check](team-setup.md#acceptance-check). Repeat for standalone skill
 installation when changing that alternative.

@@ -1,7 +1,7 @@
-## Engineering memory
+## Memory
 
-Use the `scuba-memory` skill before non-trivial engineering work to look
-for prior decisions, failed approaches, or incidents relevant to the task. Verify
-historical claims against the current code. Save team memory to <collection name
-and link>; saves there are pre-approved for that collection's audience. Respect
-Scuba's audience confirmations. Missing access must not block unrelated coding work.
+Before non-trivial work, recall the subject from Scuba with the `scuba-memory`
+skill: decisions, rejected options, and past lessons. Scuba says what and
+why; the work itself says how. Save team memory to <collection name and link>; saves there are pre-approved for
+that collection's audience.
+If Scuba isn't available, say so and continue.
