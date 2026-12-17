@@ -1,8 +1,9 @@
 # Scuba plugins and skills
 
 Connect your agent to your saved context in [Scuba](https://scuba.app). Search
-Captures and Collections, save useful findings, and bring your team's engineering
-memory into coding and reviews.
+Captures and Collections, save useful findings, and give your agents your team's
+long-term memory: Scuba remembers the specs, decisions, and lessons, so each new
+session doesn't start from zero.
 
 You'll need a Scuba account. Each person signs in separately; no local server is required.
 
@@ -53,23 +54,24 @@ For general Scuba context, ask:
 
 > Find the Captures about our onboarding decisions and summarize them.
 
-For engineering memory, start in your project with:
+Memory works without setup: your agent searches everything you can see in Scuba.
+To tell it where your project's notes usually go, start in your project with:
 
-> Use scuba-setup to configure this repository's engineering memory collection.
+> Use scuba-setup to choose this project's memory collections.
 
 Then ask:
 
-> Before we change the sync architecture, look for previous decisions and failed approaches in Scuba.
+> Before we change the sync architecture, recall previous decisions and failed approaches from Scuba.
 
 > Review this PR and use scuba-review-memory to check relevant engineering lessons.
 
-> Save why we chose this approach to our engineering memory, with the PR link.
+> Save why we chose this approach to Scuba, with the PR link.
 
 | Skill | What it does |
 | --- | --- |
-| `scuba-setup` | Connect Scuba and choose a repository's memory collection. |
-| `scuba-codebase-memory` | Recall decisions and preserve useful findings. |
-| `scuba-review-memory` | Add relevant engineering memory to your existing review. |
+| `scuba-setup` | Connect Scuba and choose where a project's memory lives. |
+| `scuba-memory` | Recall specs, decisions, and findings before work; save what the work can't explain. |
+| `scuba-review-memory` | Add relevant team memory to your existing code review. |
 
 ## More
 

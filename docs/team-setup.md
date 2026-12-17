@@ -86,8 +86,9 @@ installation before also installing it from a team catalog. See
 
 ## Destination and team guidance
 
-Run `scuba-setup` and choose an existing collection or create one, then share it in
-Scuba. A private repository can commit `.scuba/config.json`; for a public repository,
+Run `scuba-setup` to choose the collections your project's memory lives in (for
+example engineering decisions and product specs), or create them, then share them
+in Scuba. This step is optional; recall searches everything each person can see. A private repository can commit `.scuba/config.json`; for a public repository,
 keep the real configuration untracked. See the [configuration contract](configuration.md).
 The plugin does not include anyone's collection ID.
 
@@ -98,8 +99,10 @@ plugin upgrade should not replace team settings or those policies.
 ## Migrate an existing installation
 
 1. Record the existing collection ID and any team-specific instructions.
-2. Install the plugin and confirm both skills and its Scuba MCP tools are available.
-3. Select the existing collection through `scuba-setup`; do not create a replacement.
+2. Install the plugin and confirm its skills and Scuba MCP tools are available.
+3. Keep the existing collection through `scuba-setup`; do not create a replacement.
+   Version 1 config keeps working. Replace references to `scuba-codebase-memory`
+   in your agent instructions with `scuba-memory`.
 4. Move repository-specific policy into repository guidance. Replace links to removed
    local skills with the installed skill's name and a link to your setup guide.
 5. Remove only superseded standalone skill copies and Scuba MCP entries once the
@@ -112,7 +115,7 @@ First test marketplace registration and installation with an empty client plugin
 cache. A new session with an already registered marketplace can hide a broken
 source configuration. Then use a fresh session in the adopting repository:
 
-1. Verify the installed Scuba version, both skills, and the MCP server inventory.
+1. Verify the installed Scuba version, its three skills, and the MCP server inventory.
 2. Complete sign-in and use `get_me`, when available, to verify the account.
 3. Run setup against the existing destination, retrieve that collection by ID, and
    perform a small search. An empty search is valid; authentication failures are not.

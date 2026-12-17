@@ -1,8 +1,5 @@
-## Engineering memory
+## Memory
 
-Use the `scuba-codebase-memory` skill before non-trivial engineering work to look
-for prior decisions, failed approaches, or incidents relevant to the task. Verify
-historical claims against the current code. The destination collection is configured
-in `.scuba/config.json`. Offer to record durable conclusions that the code cannot
-explain; explicit filing requests already authorize the requested write. Respect
-Scuba's audience confirmations. Missing access must not block unrelated coding work.
+Before non-trivial work, recall the area from Scuba with the `scuba-memory`
+skill: specs, decisions, rejected options, and past incidents. This repository
+says how; Scuba says what and why. If Scuba isn't available, say so and continue.

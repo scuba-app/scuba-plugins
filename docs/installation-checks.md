@@ -8,7 +8,7 @@ python3 scripts/sync-platform-skills.py --check
 uv run scripts/validate.py
 python3 scripts/package.py --output /tmp/scuba-packages
 npx skills add . --list
-npx skills add . --skill scuba-setup scuba-codebase-memory scuba-review-memory --agent codex claude-code cursor --copy --yes
+npx skills add . --skill scuba-setup scuba-memory scuba-review-memory --agent codex claude-code cursor --copy --yes
 claude plugin validate . --strict
 claude plugin validate .claude-plugin/marketplace.json --strict
 ```

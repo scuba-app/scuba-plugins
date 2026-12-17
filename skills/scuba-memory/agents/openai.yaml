@@ -1,0 +1,12 @@
+interface:
+  display_name: "Scuba Memory"
+  short_description: "Recall and preserve your team's decisions, specs, and findings"
+  default_prompt: "Use $scuba-memory to recall relevant specs, decisions, and rejected approaches from Scuba before this work."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "scuba"
+      description: "Scuba capture library and shared collections"
+      transport: "streamable_http"
+      url: "https://api.scuba.app/mcp/"

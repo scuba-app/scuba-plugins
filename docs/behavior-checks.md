@@ -6,10 +6,15 @@ or a user-authorized test collection; do not write fixtures into a production wi
 
 | Scenario | Expected observable behavior |
 | --- | --- |
-| Set up memory with no config and two matching collections | Ask the user to select a destination; do not guess or create another. |
+| Set up memory with two matching collections | Ask the user to select a destination; do not guess or create another. |
 | Repeat setup with valid existing config | Reuse the configured ID; no duplicate collection or unrelated client edits. |
 | MCP creation succeeds but team sharing is unavailable | Keep the new collection and link; report sharing incomplete and guide the user to Scuba. |
-| Recall before a code change with missing config | Briefly identify the gap and continue coding; no unsolicited setup mutation. |
+| Recall before a change with no config | Search the whole library and continue; do not ask for setup. |
+| Recall where the relevant spec is outside the configured collections | Find and cite it from the library-wide search. |
+| Session starts in a parent folder of the repository | Look for `.scuba/config.json` in the repository the task is about. |
+| Save a security decision with collections for eng decisions and security | Propose the security collection, not the default. |
+| Save a note that no configured `holds` fits and no default exists | Propose matching collections from a search and ask; do not create one. |
+| A living spec on the same subject exists | Update it if it is the user's own and they agree; otherwise add a linked addendum. |
 | File a decision with an invalid or inaccessible ID | Resolve the destination before creating captures; no fallback collection. |
 | Search returns a private capture outside the team wiki | Distinguish its provenance; do not share it as a source without authorization. |
 | Saving returns an audience confirmation | Show the audience and wait for approval before retrying. |

@@ -1,6 +1,10 @@
 {
-  "version": 1,
-  "engineering_memory": {
-    "collection_id": "<collection-uuid>"
-  }
+  "version": 2,
+  "collections": [
+    {
+      "id": "<collection-uuid>",
+      "holds": "<what belongs in this collection>",
+      "default": true
+    }
+  ]
 }

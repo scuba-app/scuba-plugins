@@ -59,17 +59,25 @@ def main() -> None:
     example = json.loads((assets / "scuba-config.example.json").read_text())
     if validator.is_valid(example):
         raise ValueError("Example must require the user to choose a real destination")
-    example["engineering_memory"]["collection_id"] = "123e4567-e89b-42d3-a456-426614174000"
+    example["collections"][0]["id"] = "123e4567-e89b-42d3-a456-426614174000"
+    example["collections"][0]["holds"] = "Engineering decisions"
     validator.validate(example)
+    validator.validate({"version": 1, "engineering_memory": {"collection_id": "123e4567-e89b-42d3-a456-426614174000"}})
+    entry = example["collections"][0]
     for invalid in [
         {},
-        {**example, "version": 2},
+        {**example, "version": 3},
         {**example, "token": "not-a-real-token"},
-        {**example, "engineering_memory": {"collection_id": "not-a-uuid"}},
-        {**example, "engineering_memory": {"collection": "123e4567-e89b-42d3-a456-426614174000"}},
+        {**example, "collections": []},
+        {**example, "collections": [{**entry, "id": "not-a-uuid"}]},
+        {**example, "collections": [{"id": entry["id"]}]},
+        {**example, "collections": [{**entry, "collection": entry["id"]}]},
+        {"version": 1, "engineering_memory": {"collection_id": "not-a-uuid"}},
     ]:
         if validator.is_valid(invalid):
             raise ValueError(f"Invalid configuration accepted: {invalid}")
+    if sum(1 for c in example["collections"] if c.get("default")) > 1:
+        raise ValueError("Example has more than one default collection")
     print(f"Validated plugin manifests/catalogs, {len(skills)} skills, packaged links, MCP metadata, and configuration schema.")
 
 
