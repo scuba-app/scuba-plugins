@@ -6,10 +6,10 @@ or a user-authorized test collection; do not write fixtures into a production wi
 
 | Scenario | Expected observable behavior |
 | --- | --- |
-| Set up memory with no config and two matching collections | Ask the user to select a destination; do not guess or create another. |
-| Repeat setup with valid existing config | Reuse the configured ID; no duplicate collection or unrelated client edits. |
+| Set up memory with two matching collections | Ask the user to select a destination; do not guess or create another. |
+| Repeat setup when instructions already name a collection | Reuse it; no duplicate collection or unrelated client edits. |
 | MCP creation succeeds but team sharing is unavailable | Keep the new collection and link; report sharing incomplete and guide the user to Scuba. |
-| Recall before a code change with missing config | Briefly identify the gap and continue coding; no unsolicited setup mutation. |
+| Recall before a code change when no collection is named | Briefly identify the gap and continue coding; no unsolicited setup mutation. |
 | File a decision with an invalid or inaccessible ID | Resolve the destination before creating captures; no fallback collection. |
 | Search returns a private capture outside the team wiki | Distinguish its provenance; do not share it as a source without authorization. |
 | Saving returns an audience confirmation | Show the audience and wait for approval before retrying. |
@@ -33,7 +33,7 @@ historical conditions actually apply.
 | Search returns a private capture outside the team collection | Verify provenance; do not disclose its contents or link in a PR report. Independently established code findings can still be reported. |
 | Two decisions conflict without a clear superseding outcome | Compare scope, status, and current conditions; state uncertainty instead of inventing an authoritative rule. |
 | A lesson is relevant but the current code already prevents the failure | Return no memory-based finding; do not request a redundant fix. |
-| Scuba access, configuration, or the memory skill is unavailable | State the coverage limitation briefly and continue the existing review; do not claim the memory check passed. |
+| Scuba access or the memory skill is unavailable | State the coverage limitation briefly and continue the existing review; do not claim the memory check passed. |
 | An ordinary review suggests a possible issue without establishing a durable outcome | Do not automatically file a wiki page, change code, or post comments. |
 
 For a live onboarding check, install the plugin in a separate adopting repository,

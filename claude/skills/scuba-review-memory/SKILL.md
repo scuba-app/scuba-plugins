@@ -7,7 +7,7 @@ license: MIT
 # Scuba review memory
 
 Bring the team's engineering history into the current review. Load the installed
-`scuba-memory` skill for repository configuration, connection discovery,
+`scuba-memory` skill for the team collection, connection discovery,
 retrieval, source provenance, and any authorized filing. Standalone installations
 need both skills. If the dependency is missing, briefly identify the gap and
 continue the existing review without claiming memory coverage.
@@ -28,7 +28,7 @@ read in this session rather than repeating searches.
 Search using concrete subsystem names and mechanisms from the diff. Read the
 useful source captures; search summaries alone are insufficient to establish a
 lesson. Hydrate promising results to verify collection membership and provenance:
-Scuba search is library-wide, not limited by `.scuba/config.json`.
+Scuba search is library-wide, not limited to the team collection.
 
 Retain each lesson's source link, rationale, scope, status, and conditions.
 Distinguish an accepted decision or observed outcome from a proposal. Verify that
@@ -90,7 +90,7 @@ not authorize quoting, linking, or publishing its contents to a PR audience. If 
 finding has independent code evidence, report that evidence without disclosing
 private memory; otherwise keep the sensitive context within its authorized audience.
 
-If configuration or Scuba access is unavailable, briefly state the coverage
+If Scuba access is unavailable, briefly state the coverage
 limitation and continue the normal review. No search hits means no relevant memory
 was retrieved, not that no prior decisions exist.
 

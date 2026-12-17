@@ -87,8 +87,7 @@ installation before also installing it from a team catalog. See
 ## Destination and team guidance
 
 Run `scuba-setup` and choose an existing collection or create one, then share it in
-Scuba. A private repository can commit `.scuba/config.json`; for a public repository,
-keep the real configuration untracked. See the [configuration contract](configuration.md).
+Scuba. Setup adds one line naming that collection to your agent instructions.
 The plugin does not include anyone's collection ID.
 
 Add the [agent guidance snippet](../skills/scuba-setup/assets/agent-guidance.md) to
@@ -100,6 +99,8 @@ plugin upgrade should not replace team settings or those policies.
 1. Record the existing collection ID and any team-specific instructions.
 2. Install the plugin and confirm both skills and its Scuba MCP tools are available.
 3. Select the existing collection through `scuba-setup`; do not create a replacement.
+   If you have a `.scuba/config.json`, move its collection into one line in your agent
+   instructions (see the snippet above) and delete the file; the skills no longer read it.
 4. Move repository-specific policy into repository guidance. Replace links to removed
    local skills with the installed skill's name and a link to your setup guide.
 5. Remove only superseded standalone skill copies and Scuba MCP entries once the
@@ -118,7 +119,7 @@ source configuration. Then use a fresh session in the adopting repository:
    perform a small search. An empty search is valid; authentication failures are not.
 4. Have a second teammate repeat the read check using their own account. One account's
    success cannot establish team-wide access.
-5. Verify that an upgrade leaves `.scuba/config.json` unchanged.
+5. Verify that an upgrade leaves your agent instructions unchanged.
 
 Read checks do not require creating notes. Run a write/read/undo smoke test only
 when requested, following the skill's audience-confirmation and cleanup instructions.

@@ -2,7 +2,6 @@
 
 Use the `scuba-memory` skill before non-trivial engineering work to look
 for prior decisions, failed approaches, or incidents relevant to the task. Verify
-historical claims against the current code. The destination collection is configured
-in `.scuba/config.json`. Offer to record durable conclusions that the code cannot
-explain; explicit filing requests already authorize the requested write. Respect
+historical claims against the current code. Save team memory to <collection name
+and link>; saves there are pre-approved for that collection's audience. Respect
 Scuba's audience confirmations. Missing access must not block unrelated coding work.

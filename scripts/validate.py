@@ -1,8 +1,8 @@
 # /// script
 # requires-python = ">=3.14,<3.15"
-# dependencies = ["pyyaml>=6,<7", "jsonschema>=4,<5"]
+# dependencies = ["pyyaml>=6,<7"]
 # ///
-"""Validate the plugin package, skills, and Scuba configuration contract."""
+"""Validate the plugin package and skills."""
 
 import json
 import re
@@ -11,7 +11,6 @@ import sys
 from pathlib import Path
 
 import yaml
-from jsonschema import Draft202012Validator, FormatChecker
 
 
 def main() -> None:
@@ -52,25 +51,7 @@ def main() -> None:
     for markdown in [root / "README.md", *(root / "docs").glob("*.md")]:
         check_links(markdown, root)
 
-    assets = root / "skills/scuba-setup/assets"
-    schema = json.loads((assets / "scuba-config.schema.json").read_text())
-    Draft202012Validator.check_schema(schema)
-    validator = Draft202012Validator(schema, format_checker=FormatChecker())
-    example = json.loads((assets / "scuba-config.example.json").read_text())
-    if validator.is_valid(example):
-        raise ValueError("Example must require the user to choose a real destination")
-    example["engineering_memory"]["collection_id"] = "123e4567-e89b-42d3-a456-426614174000"
-    validator.validate(example)
-    for invalid in [
-        {},
-        {**example, "version": 2},
-        {**example, "token": "not-a-real-token"},
-        {**example, "engineering_memory": {"collection_id": "not-a-uuid"}},
-        {**example, "engineering_memory": {"collection": "123e4567-e89b-42d3-a456-426614174000"}},
-    ]:
-        if validator.is_valid(invalid):
-            raise ValueError(f"Invalid configuration accepted: {invalid}")
-    print(f"Validated plugin manifests/catalogs, {len(skills)} skills, packaged links, MCP metadata, and configuration schema.")
+    print(f"Validated plugin manifests/catalogs, {len(skills)} skills, packaged links, MCP metadata.")
 
 
 def validate_plugin(root: Path) -> None:

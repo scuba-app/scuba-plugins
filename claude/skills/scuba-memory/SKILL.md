@@ -12,25 +12,10 @@ the team. Code-derived documentation and routine fixes stay in the repository.
 
 ## Resolve the repository and connection
 
-Read `.scuba/config.json` at the root of the repository being worked on, not the
-installed skill's directory. Version 1 has this shape:
-
-```json
-{
-  "version": 1,
-  "engineering_memory": {
-    "collection_id": "<collection-uuid>"
-  }
-}
-```
-
-The collection ID must be a real UUID, explicitly selected for this repository.
-This is a Scuba skills convention. No global destination or environment override
-is implied. Missing/invalid configuration, an unsupported version, or an inaccessible
-collection must not silently select a different destination. For incidental recall,
-mention the setup gap briefly and continue the user's engineering task. For an
-explicit memory request, resolve it with the user; `scuba-setup`, if installed, can
-help. Do not create a collection or local replacement wiki without being asked.
+The team collection is the one the user or the project's instructions (`AGENTS.md`,
+`CLAUDE.md`, project instructions) name. If none is named, recall still works; for
+an explicit memory request, ask which collection to use (`scuba-setup` can help).
+Do not create a collection or swap in a similar-looking one without being asked.
 
 Discover a working Scuba connection by capabilities, not namespace. Hosted Scuba is
 at `https://api.scuba.app/mcp/`; existing connectors may use a legacy Flashback name.
@@ -41,10 +26,10 @@ Use the currently exposed schemas; tool names below omit host-specific prefixes.
 
 ## Recall before engineering work
 
-1. Verify access to the configured collection. Search with the task's concrete
+1. Search Scuba. Search with the task's concrete
    components, vendor, or failure mode, with an objective such as prior decisions,
    rejected approaches, or incidents. Keep this lightweight.
-2. `search` is library-wide, relevance-ranked, and not exhaustive. Configuration
+2. `search` is library-wide, relevance-ranked, and not exhaustive. The team collection
    selects the filing destination; it is not a search filter or access boundary.
    Use `get_captures_by_id` to inspect promising results and their collection
    membership. Do not describe an unrelated or private result as a team-wiki page.
@@ -84,13 +69,14 @@ guidance.
    existing personal captures into a shared collection without explicit authorization.
 4. Create the page with `create_text_capture`. This creates a private capture, not
    a team-visible wiki entry. Retain its ID, permalink, and returned `action_id`.
-5. Add the page and any source captures authorized for this audience to the configured
+5. Add the page and any source captures authorized for this audience to the team
    collection with `add_captures_to_collection`. Suggested collections in capture
-   responses do not override the configured destination.
-6. If Scuba returns `confirmation_required`, show its actual `audience_summary` and
-   obtain approval for those captures and that audience before retrying with
-   `confirm_audience_expansion=true`. Never infer this approval from the config file,
-   a collection name, or an internal policy from another team.
+   responses do not override the team collection.
+6. If Scuba returns `confirmation_required`: when the user's approval named the team
+   collection, or the project's instructions say saves to it are pre-approved, retry
+   with `confirm_audience_expansion=true` for the captures created in this flow.
+   Otherwise show its actual `audience_summary` and obtain approval first. Never infer
+   this approval from a collection name or an internal policy from another team.
 7. Check the result, including `not_added`. If filing is partial, report exactly which
    captures remain private or unfiled. Do not announce successful team sharing until
    the add succeeded. Avoid duplicate writes after ambiguous failures: inspect the

@@ -55,7 +55,7 @@ For general Scuba context, ask:
 
 For engineering memory, start in your project with:
 
-> Use scuba-setup to configure this repository's engineering memory collection.
+> Use scuba-setup to say where this repository's engineering memory goes.
 
 Then ask:
 
@@ -74,7 +74,6 @@ Then ask:
 ## More
 
 - [Team setup](docs/team-setup.md)
-- [Repository configuration](docs/configuration.md)
 - [Maintaining and building packages](docs/maintaining.md)
 - [Support](https://scuba.app/support) · [Privacy](https://scuba.app/privacy) · [Terms](https://scuba.app/terms)
 
