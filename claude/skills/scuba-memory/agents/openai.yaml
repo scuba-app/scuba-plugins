@@ -1,7 +1,7 @@
 interface:
-  display_name: "Scuba Codebase Memory"
+  display_name: "Scuba Memory"
   short_description: "Recall and preserve your team's engineering decisions"
-  default_prompt: "Use $scuba-codebase-memory to find prior decisions and failed approaches relevant to this work."
+  default_prompt: "Use $scuba-memory to find prior decisions and failed approaches relevant to this work."
 
 dependencies:
   tools:

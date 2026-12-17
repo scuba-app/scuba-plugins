@@ -1,5 +1,5 @@
 ---
-name: scuba-codebase-memory
+name: scuba-memory
 description: Use Scuba as shared engineering memory. Recall prior decisions, failed approaches, and incidents before non-trivial engineering work; offer to record durable reasoning, surprising findings, and meaningful PR outcomes that the code cannot explain.
 license: MIT
 ---

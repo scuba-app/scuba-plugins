@@ -7,7 +7,7 @@ license: MIT
 # Scuba review memory
 
 Bring the team's engineering history into the current review. Load the installed
-`scuba-codebase-memory` skill for repository configuration, connection discovery,
+`scuba-memory` skill for repository configuration, connection discovery,
 retrieval, source provenance, and any authorized filing. Standalone installations
 need both skills. If the dependency is missing, briefly identify the gap and
 continue the existing review without claiming memory coverage.
@@ -21,7 +21,7 @@ Start from the review's exact repository and diff range. Identify the changed
 behaviors, components, dependencies, and failure modes. If no review scope has
 been established, resolve it before assessing code.
 
-Use `scuba-codebase-memory` to retrieve relevant prior decisions, incidents,
+Use `scuba-memory` to retrieve relevant prior decisions, incidents,
 rejected approaches, and successful practices. Reuse relevant captures already
 read in this session rather than repeating searches.
 
@@ -85,7 +85,7 @@ Do not pad the review with generic advice, historical summaries, or praise. If n
 actionable memory-based findings remain, say so briefly when the workflow expects
 a result. This does not establish that the entire change is correct.
 
-Follow `scuba-codebase-memory`'s provenance rules. Access to a private capture does
+Follow `scuba-memory`'s provenance rules. Access to a private capture does
 not authorize quoting, linking, or publishing its contents to a PR audience. If a
 finding has independent code evidence, report that evidence without disclosing
 private memory; otherwise keep the sensitive context within its authorized audience.
@@ -97,7 +97,7 @@ was retrieved, not that no prior decisions exist.
 ## Preserve new lessons selectively
 
 If the review establishes a durable decision, surprising root cause, or meaningful
-outcome, use `scuba-codebase-memory`'s offer-first filing workflow. Do not save
+outcome, use `scuba-memory`'s offer-first filing workflow. Do not save
 speculative findings, routine review comments, or an unobserved resolution.
 
 This review pass does not itself authorize code changes, posting comments, or

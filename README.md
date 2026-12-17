@@ -68,7 +68,7 @@ Then ask:
 | Skill | What it does |
 | --- | --- |
 | `scuba-setup` | Connect Scuba and choose a repository's memory collection. |
-| `scuba-codebase-memory` | Recall decisions and preserve useful findings. |
+| `scuba-memory` | Recall decisions and preserve useful findings. |
 | `scuba-review-memory` | Add relevant engineering memory to your existing review. |
 
 ## More
