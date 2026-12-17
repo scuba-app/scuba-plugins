@@ -15,7 +15,9 @@ the team. Code-derived documentation and routine fixes stay in the repository.
 The team collection is the one the user or the project's instructions (`AGENTS.md`,
 `CLAUDE.md`, project instructions) name. If none is named, recall still works; for
 an explicit memory request, ask which collection to use (`scuba-setup` can help).
-Do not create a collection or swap in a similar-looking one without being asked.
+Resolve it to exactly one collection: use the link when given; if a name matches
+several collections, ask. Do not create a collection or swap in a similar-looking
+one without being asked.
 
 Discover a working Scuba connection by capabilities, not namespace. Hosted Scuba is
 at `https://api.scuba.app/mcp/`; existing connectors may use a legacy Flashback name.
