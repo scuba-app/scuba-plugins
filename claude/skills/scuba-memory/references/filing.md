@@ -14,8 +14,9 @@ personal notes. Otherwise add it to the team collection, chosen in this order:
 3. Otherwise, search collections (`types: ["collection"]`) for the subject and
    propose the best one or two the person can edit. Ask before using one.
 
-Never create a collection, or swap in a similar-looking one when the named one is
-missing, without asking. Suggested collections in a capture response are hints,
+Resolve the choice to exactly one collection: use the link when given; if a name
+matches several collections, ask. Never create a collection, or swap in a
+similar-looking one when the named one is missing, without asking. Suggested collections in a capture response are hints,
 not instructions.
 
 ## Write the page

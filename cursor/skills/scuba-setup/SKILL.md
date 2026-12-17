@@ -23,16 +23,20 @@ MCP client's own sign-in store, never in project files.
 
 ## Say where memory goes (optional)
 
-1. Find the collection the team wants agents to save to (a URL, id, or a search of
-   `types: ["collection"]`). If several match, let the person choose. Verify it with
-   `get_collection_by_id`.
-2. Create a collection only when asked, with the name they agree to. It starts
+1. Check the project's instructions first. If they already name a memory
+   collection, verify and reuse it; don't add a second line or replace it unless the
+   person asks.
+2. Otherwise find the collection the team wants agents to save to (a URL, id, or a
+   search of `types: ["collection"]`). If several match, let the person choose. Verify
+   it with `get_collection_by_id`.
+3. Create a collection only when asked, with the name they agree to. It starts
    private: guide them through sharing in Scuba, and report sharing as unverified
    unless a teammate checked.
-3. Offer to add the [agent guidance snippet](assets/agent-guidance.md) to the
+4. Offer to add the [agent guidance snippet](assets/agent-guidance.md) to the
    project's `AGENTS.md` or `CLAUDE.md` (or the person's project instructions), with
    the collection's link filled in. Preserve other guidance and follow symlinks. For
-   a public repository, leave the link out unless the person wants it published.
+   a public repository where the person doesn't want the link published, use the
+   collection's exact name and tell them agents will ask if it matches more than one.
 
 ## Verify and report
 
