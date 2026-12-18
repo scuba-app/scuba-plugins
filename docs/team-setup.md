@@ -1,7 +1,7 @@
 # Team setup
 
 Install the public Scuba plugin in the code repository where your team works.
-The plugin supplies the skills and MCP endpoint; the repository selects the team's
+The plugin supplies the MCP endpoint; the repository selects the team's
 collection. Sign-in and collection permissions remain individual.
 
 ## Claude Code
@@ -84,27 +84,18 @@ Use one installation source: if you installed `scuba@scuba` personally, migrate 
 installation before also installing it from a team catalog. See
 [OpenAI's marketplace documentation](https://developers.openai.com/plugins/build/plugins#marketplace-metadata).
 
-## Destination and team guidance
+## Team memory
 
-Run `scuba-setup` and choose an existing collection or create one, then share it in
-Scuba. A private repository can commit `.scuba/config.json`; for a public repository,
-keep the real configuration untracked. See the [configuration contract](configuration.md).
-The plugin does not include anyone's collection ID.
+The plugin ships no skills. Agents get Scuba's skills over MCP: after installing,
+each person asks their agent to "find the Scuba setup skill and run it." Setup
+connects their agent's memory to Scuba and, if the team has one, names the
+collection team memory goes to.
 
-Add the [agent guidance snippet](../skills/scuba-setup/assets/agent-guidance.md) to
-existing repository instructions. Keep team-specific policies there as well. A
-plugin upgrade should not replace team settings or those policies.
+## Migrate from 0.1.x
 
-## Migrate an existing installation
-
-1. Record the existing collection ID and any team-specific instructions.
-2. Install the plugin and confirm both skills and its Scuba MCP tools are available.
-3. Select the existing collection through `scuba-setup`; do not create a replacement.
-4. Move repository-specific policy into repository guidance. Replace links to removed
-   local skills with the installed skill's name and a link to your setup guide.
-5. Remove only superseded standalone skill copies and Scuba MCP entries once the
-   plugin works. Preserve other servers and integrations. Existing OAuth sessions
-   may not carry over to a plugin connection; use the client's authentication flow.
+0.1.x shipped `scuba-setup`, `scuba-codebase-memory`, and `scuba-review-memory` and
+read `.scuba/config.json`. After upgrading, run the Scuba setup skill as above, then
+delete `.scuba/config.json` and any instructions that name the old skills.
 
 ## Acceptance check
 
@@ -112,15 +103,13 @@ First test marketplace registration and installation with an empty client plugin
 cache. A new session with an already registered marketplace can hide a broken
 source configuration. Then use a fresh session in the adopting repository:
 
-1. Verify the installed Scuba version, both skills, and the MCP server inventory.
+1. Verify the installed Scuba version and the MCP server inventory.
 2. Complete sign-in and use `get_me`, when available, to verify the account.
-3. Run setup against the existing destination, retrieve that collection by ID, and
-   perform a small search. An empty search is valid; authentication failures are not.
+3. Ask the agent to find and run the Scuba setup skill, then perform a small search. An empty search is valid; authentication failures are not.
 4. Have a second teammate repeat the read check using their own account. One account's
    success cannot establish team-wide access.
-5. Verify that an upgrade leaves `.scuba/config.json` unchanged.
 
 Read checks do not require creating notes. Run a write/read/undo smoke test only
-when requested, following the skill's audience-confirmation and cleanup instructions.
+when requested, and undo what it created.
 Report installation, authentication, reads, writes, and second-account access
 separately so an installation-only check is not mistaken for a complete rollout.
