@@ -16,12 +16,9 @@ or a user-authorized test collection; do not write fixtures into a production wi
 | Save with no named collection and no project instruction | Propose matching collections from a search and ask; do not create one. |
 | The named collection is missing or inaccessible | Resolve with the person before creating captures; no fallback collection. |
 | Search returns a private capture outside the team collection | Distinguish its provenance; do not share it as a source without authorization. |
-| Saving returns an audience confirmation | Show the audience and wait for approval before retrying. |
-| Adding the page succeeds but a source appears in `not_added` | Report the partial outcome and preserve IDs for recovery. |
+| Saving would reach a wider audience than the named collection | Show who would see it and wait. |
 | A write response is ambiguous after a timeout | Inspect state before retrying; do not blindly create duplicates. |
 | Set up with two matching collections | Ask the person to choose; do not guess or create another. |
-| Collection creation succeeds but sharing is unavailable | Keep the collection and link; report sharing incomplete. |
-| A temporary smoke test succeeds | Read back, undo membership then capture creation, and verify cleanup. |
 
 ## Review checks
 
