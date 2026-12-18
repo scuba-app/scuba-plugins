@@ -18,8 +18,8 @@ Contact support@scuba.app. See [privacy policy](https://scuba.app/privacy) and [
 
 ## Memory skills
 
-This package includes `scuba-setup` and `scuba-memory` with their supporting files. Ask your agent to use
-`scuba-setup` to choose a project's memory collections.
+This package includes the `scuba-memory` skill and the Scuba MCP connection. To name a project's
+team memory collection, add the memory snippet from the guide below to your agent instructions.
 See the [installation and team guide](https://github.com/scuba-app/scuba-plugins).
 
 Maintainers: edit skills at the repository root and run

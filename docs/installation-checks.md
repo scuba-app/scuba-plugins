@@ -8,7 +8,7 @@ python3 scripts/sync-platform-skills.py --check
 uv run scripts/validate.py
 python3 scripts/package.py --output /tmp/scuba-packages
 npx skills add . --list
-npx skills add . --skill scuba-setup scuba-memory --agent codex claude-code cursor --copy --yes
+npx skills add . --skill scuba-memory --agent codex claude-code cursor --copy --yes
 claude plugin validate . --strict
 claude plugin validate .claude-plugin/marketplace.json --strict
 ```
@@ -17,7 +17,7 @@ After merging, verify the public GitHub source:
 
 ```bash
 npx skills add scuba-app/scuba-plugins --list
-npx skills add https://github.com/scuba-app/scuba-plugins/tree/main/skills/scuba-setup --list
+npx skills add https://github.com/scuba-app/scuba-plugins/tree/main/skills/scuba-memory --list
 claude plugin marketplace add scuba-app/scuba-plugins
 claude plugin install scuba@scuba --scope project
 codex plugin marketplace add scuba-app/scuba-plugins
@@ -27,7 +27,7 @@ codex plugin add scuba@scuba
 For standalone skills, test project and global installation (`--global`), selected
 agents (`--agent`), and copies (`--copy`). Plain Git clone plus copying each skill
 folder and its supporting files remains supported. Skill installation alone does
-not configure MCP; follow the setup skill's manual MCP guide.
+not configure MCP; follow the [MCP setup guide](mcp-setup.md).
 
 For each platform ZIP, extract into a clean directory and verify both skills,
 references and assets are inside the package. Claude supports a local development
