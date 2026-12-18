@@ -3,8 +3,6 @@
 import argparse
 import hashlib
 import json
-import subprocess
-import sys
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
@@ -20,7 +18,6 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    subprocess.run([sys.executable, str(ROOT / 'scripts/sync-platform-skills.py'), '--check'], check=True)
     args.output.mkdir(parents=True, exist_ok=True)
     checksums = []
     for platform, names in FILES.items():
@@ -29,7 +26,6 @@ def main() -> None:
             if name.endswith('.json'):
                 json.loads((package / name).read_text())
         sources = {name: package / name for name in names}
-        sources.update({str(path.relative_to(ROOT)): path for path in sorted((ROOT / 'skills').rglob('*')) if path.is_file()})
         archive = args.output / f'scuba-{platform}.zip'
         with ZipFile(archive, 'w', compression=ZIP_DEFLATED) as output:
             for name in sorted(sources):

@@ -1,13 +1,11 @@
 # Connect to Scuba MCP
 
 Scuba's hosted endpoint is `https://api.scuba.app/mcp/`. Use the client's native
-remote HTTP transport and OAuth support. A skill installation alone does not create
-an authenticated connection. Reuse a working Scuba connector before adding a duplicate.
+remote HTTP transport and OAuth support. Reuse a working Scuba connector before adding a duplicate.
 
 ## Plugin installation
 
-Prefer the Scuba plugin for Codex and Claude Code. It bundles the skills and the
-MCP connection. Register `scuba-app/scuba-plugins` as a plugin marketplace, then
+Prefer the Scuba plugin for Codex and Claude Code. It bundles the MCP connection. Register `scuba-app/scuba-plugins` as a plugin marketplace, then
 install `scuba@scuba` using the client's native plugin installer. For an existing
 team catalog, use that catalog's name instead. Follow the
 [public installation guide](https://github.com/scuba-app/scuba-plugins#quick-start)
@@ -20,14 +18,11 @@ actual name shown by the client rather than assuming it is exactly `scuba`.
 
 ## Manual connection alternative
 
-Use the following for standalone skills or an existing manually managed connection.
+Use the following for clients without the plugin or an existing manually managed connection.
 For team configuration, commit a root `.mcp.json` for Claude Code or
 `.codex/config.toml` for Codex in the adopting repository. Merge with existing
-configuration. Each teammate still installs the skills, trusts or approves the
-project as required, and signs in individually. Never commit credentials.
-
-The connection definition and `.scuba/config.json` have separate purposes: the latter
-selects the memory collection and does not grant access to it.
+configuration. Each teammate still trusts or approves the project as required and
+signs in individually. Never commit credentials.
 
 ## Codex
 
@@ -52,11 +47,7 @@ completes OAuth separately. Use `codex mcp list` or `/mcp` to inspect the connec
 If the current session does not expose the newly connected tools, follow the
 client's reload or restart instructions before verifying access.
 
-Each skill includes `agents/openai.yaml` declaring Scuba as an MCP dependency,
-following Codex's supported metadata. Other hosts may ignore that file. It declares
-a connection requirement, not credentials, collection configuration, or permission
-to share anything. See [Codex MCP](https://developers.openai.com/codex/mcp) and
-[skill metadata](https://developers.openai.com/codex/skills).
+See [Codex MCP](https://developers.openai.com/codex/mcp).
 
 ## Claude Code
 
@@ -95,7 +86,7 @@ requires, then use `/mcp` to sign in individually. See
 ## Other clients
 
 Add the same endpoint using the client's remote MCP or connector setup, then follow
-its OAuth prompts. Settings locations and supported skill metadata vary by client;
+its OAuth prompts. Settings locations vary by client;
 neither `.mcp.json` nor Codex's TOML is a universal MCP configuration format.
 See the [MCP remote-server guide](https://modelcontextprotocol.io/docs/develop/connect-remote-servers).
 
@@ -113,5 +104,5 @@ prefixes can differ, including legacy Flashback names. If tools are connected bu
 collection is inaccessible, check the signed-in account and ask its owner to grant
 access. Do not silently choose a different collection.
 
-Keep tokens out of repository files, command examples, and the skill's destination
-configuration. Do not implement a second OAuth flow or collect tokens manually.
+Keep tokens out of repository files, command examples, and agent instructions.
+Do not implement a second OAuth flow or collect tokens manually.

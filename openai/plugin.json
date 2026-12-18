@@ -1,6 +1,6 @@
 {
   "name": "scuba",
-  "version": "0.1.3",
+  "version": "0.2.0",
   "description": "Search your saved Captures and Collections, then save useful findings to Scuba.",
   "author": {
     "name": "Scuba",
@@ -32,6 +32,7 @@
         "privacyPolicyURL": "https://scuba.app/privacy",
         "termsOfServiceURL": "https://scuba.app/terms",
         "defaultPrompt": [
+          "Find the Scuba setup skill and run it.",
           "Find the Capture about our onboarding decisions.",
           "Save this summary to Scuba as a text Capture."
         ],
