@@ -98,8 +98,7 @@ See the [MCP remote-server guide](https://modelcontextprotocol.io/docs/develop/c
 
 ## Verification and recovery
 
-Discover the connected toolset, use `get_me` when available, and read the selected
-collection. A 401 from an unauthenticated HTTP probe is expected; it is not proof
+Check that the agent can see Scuba's tools and search your library. A 401 from an unauthenticated HTTP probe is expected; it is not proof
 that OAuth sign-in or authenticated tool calls work. Let the client handle
 authorization discovery and tokens according to the
 [MCP authorization specification](https://modelcontextprotocol.io/specification/latest/basic/authorization).

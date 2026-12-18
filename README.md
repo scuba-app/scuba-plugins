@@ -40,12 +40,12 @@ npx skills add scuba-app/scuba-plugins
 ```
 
 Choose your agent and the skills you want. This installs skills only; reuse your
-Scuba connection or follow the [MCP setup guide](skills/scuba-setup/references/mcp-setup.md).
+Scuba connection or follow the [MCP setup guide](docs/mcp-setup.md).
 
 ### MCP only
 
 Connect your client's remote HTTP MCP integration to `https://api.scuba.app/mcp/`
-and sign in. See the [MCP setup guide](skills/scuba-setup/references/mcp-setup.md)
+and sign in. See the [MCP setup guide](docs/mcp-setup.md)
 for client configuration.
 
 ## Use it
@@ -55,9 +55,18 @@ For general Scuba context, ask:
 > Find the Captures about our onboarding decisions and summarize them.
 
 Memory works without setup: your agent searches everything you can see in Scuba.
-To tell your project's agents where to save, run:
+To tell your project's agents where to save, add this to your `AGENTS.md`,
+`CLAUDE.md`, or project instructions, with your collection's link:
 
-> Use scuba-setup to say where this project's memory goes.
+```markdown
+## Memory
+
+Before non-trivial work, recall the subject from Scuba with the `scuba-memory`
+skill: decisions, rejected options, and past lessons. Scuba says what and why; the
+work itself says how. Save team memory to <collection name> (<collection link>);
+saves there are pre-approved for that collection's audience. If Scuba isn't
+available, say so and continue.
+```
 
 Then ask:
 
@@ -69,7 +78,6 @@ Then ask:
 
 | Skill | What it does |
 | --- | --- |
-| `scuba-setup` | Connect Scuba and say where a project's memory goes. |
 | `scuba-memory` | Recall decisions and lessons before work; remember conclusions after, privately or for the team. |
 
 ## More
