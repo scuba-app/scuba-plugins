@@ -18,17 +18,15 @@ MCP client's own sign-in store, never in project files.
    Prefer enabling an installed Scuba plugin over adding a standalone server. Merge
    configuration without replacing other servers. Let the person complete sign-in
    in their browser; never ask for or store their token.
-3. Use `get_me` to confirm the account. Check reads (`search`, `read_capture`) and,
-   separately, writes (`create_text_capture`, `add_captures_to_collection`).
+3. Confirm which account is signed in, and that the agent can both search and save.
 
 ## Say where memory goes (optional)
 
 1. Check the project's instructions first. If they already name a memory
    collection, verify and reuse it; don't add a second line or replace it unless the
    person asks.
-2. Otherwise find the collection the team wants agents to save to (a URL, id, or a
-   search of `types: ["collection"]`). If several match, let the person choose. Verify
-   it with `get_collection_by_id`.
+2. Otherwise find the collection the team wants agents to save to (a link, or a
+   search). If several match, let the person choose. Check that the agent can open it.
 3. Create a collection only when asked, with the name they agree to. It starts
    private: guide them through sharing in Scuba, and report sharing as unverified
    unless a teammate checked.

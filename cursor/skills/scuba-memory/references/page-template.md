@@ -1,38 +1,25 @@
 # Page template
 
-A page must make sense to a reader with no other context. Keep the how in the work itself and link to it. Use only the sections that carry
-information, and write so the page is found by searching the subject's everyday
-names.
+Write for a reader with no other context, using the words people would search for.
+Keep the how in the work itself and link to it. Leave out sections that would be
+empty.
 
 ```markdown
-# <Kind>: <specific subject>
+# <Decision, Finding, or Lesson>: <specific subject>
 
-> <kind> · area: <project, product area, customer, or team> · <date> · status: <status> · author: <author>
+> area: <project, product area, customer, or team> · <date> · status: <proposed, done, abandoned, or superseded> · author: <author>
 
-## Problem
-What we are trying to accomplish and for whom, in a few plain sentences.
+## What we decided or learned
+In a few plain sentences, with its scope.
 
-## What good looks like
-The intended result and how we will judge it (acceptance criteria). For a product,
-the behavior people should see.
+## Why
+The reasoning and the evidence, with its limits.
 
-## Approach
-The chosen approach in plain prose. No step-by-step plan; that belongs with the work.
+## Rejected
+What we considered and why we said no.
 
-## Alternatives rejected
-What we considered and why we said no. These keep future sessions from re-arguing
-settled questions.
-
-## Outcome
-What actually happened, with evidence and its limits. Update it when things change.
-
-## Where it lives
-- <doc, deck, record, dashboard, or repo> — why it matters
-
-## Sources
-- <discussion, ticket, PR, or capture link>
+## Links
+- <the work, discussion, ticket, or source>
 ```
 
-Kinds: `Decision`, `Brief`, `Finding`, `Incident`, `Runbook`. Statuses: `proposed`,
-`approved`, `in-progress`, `done`, `abandoned`, `superseded`. Verify an outcome before
-choosing its status. Attribute only to people you know wrote or decided it.
+Attribute only to people you know wrote or decided it.
